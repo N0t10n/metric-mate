@@ -1,0 +1,6 @@
+.env
+config/snowflake_service.yaml
+charts/*.png
+charts/*.svg
+__pycache__/
+*.pyc

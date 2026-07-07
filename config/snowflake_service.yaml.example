@@ -1,0 +1,24 @@
+# Snowflake MCP tool config. Copy to config/snowflake_service.yaml.
+# This is the SECOND line of defense: it limits which SQL the MCP will run.
+# The PRIMARY boundary is that SNOWFLAKE_USER only sees what its grants allow.
+
+agent_services: []
+search_services: []
+analyst_services: []
+
+other_services:
+  object_manager: true    # list databases/schemas/tables so Claude can inspect structure
+  query_manager: true     # run SQL (SELECT only, per permissions below)
+  semantic_manager: false
+
+# SELECT-only. Everything else is refused before it reaches Snowflake.
+sql_statement_permissions:
+  Select: true
+  Create: false
+  Drop: false
+  Update: false
+  Delete: false
+  Insert: false
+  Alter: false
+  All: false
+  Unknown: false
